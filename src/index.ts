@@ -127,7 +127,7 @@ const parseTag = (md: MarkdownIt) => {
         if (token.nesting === 1) {
             return `
                 ${title !== '' ? `<h3 id="${title.toLowerCase()}">${title}</h3>` : ''}
-                ${description !== '' ? `<p>${description}</p>` : ''}
+                ${description !== '' ? `<p>${md.renderInline(description, env)}</p>` : ''}
 
                 <div class="vp-code-group">
                     <div class="tabs">
