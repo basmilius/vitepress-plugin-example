@@ -111,6 +111,11 @@ const parseTag = (md: MarkdownIt) => {
     // :::example
     md.renderer.rules.container_example_open = (tokens: Token[], idx: number, options: Options, env: any, self: Renderer): string => {
         const token = tokens[idx];
+
+        // Markdown wraps the `example=` line in a paragraph, and a <p> cannot hold the block elements a component renders.
+        tokens[idx + 1].hidden = true;
+        tokens[idx + 3].hidden = true;
+
         const relativePath = convertToRelativePath(tokens[idx + 2].content.split('=')[1]);
         const componentPath = resolve(dirname(env.path), relativePath || '.');
 
@@ -139,7 +144,7 @@ const parseTag = (md: MarkdownIt) => {
                     </div>
                     
                     <div class="blocks">
-                        <div class="language-vue vp-adaptive-theme active" style="padding-left: 18px; padding-right: 18px;">
+                        <div class="language-vue vp-adaptive-theme active" style="padding: 18px;">
             `;
         }
 
